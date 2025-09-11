@@ -61,16 +61,16 @@ function DashboardContent() {
     setTimeout(() => {
       // Mock chart data
       const mockChartData: CombinedChartDataItem[] = [
-        { date: '2025-01-01', total_views: 125000, cumulative_signups: 1200 },
-        { date: '2025-01-02', total_views: 132000, cumulative_signups: 1350 },
-        { date: '2025-01-03', total_views: 145000, cumulative_signups: 1450 },
-        { date: '2025-01-04', total_views: 158000, cumulative_signups: 1580 },
-        { date: '2025-01-05', total_views: 172000, cumulative_signups: 1720 },
-        { date: '2025-01-06', total_views: 185000, cumulative_signups: 1850 },
-        { date: '2025-01-07', total_views: 198000, cumulative_signups: 1980 },
-        { date: '2025-01-08', total_views: 215000, cumulative_signups: 2150 },
-        { date: '2025-01-09', total_views: 228000, cumulative_signups: 2280 },
-        { date: '2025-01-10', total_views: 245000, cumulative_signups: 2450 }
+        { date: '2025-01-01', total_views: 125000, cumulative_signups: 8200 },
+        { date: '2025-01-02', total_views: 132000, cumulative_signups: 9100 },
+        { date: '2025-01-03', total_views: 145000, cumulative_signups: 10200 },
+        { date: '2025-01-04', total_views: 158000, cumulative_signups: 11500 },
+        { date: '2025-01-05', total_views: 172000, cumulative_signups: 12800 },
+        { date: '2025-01-06', total_views: 185000, cumulative_signups: 14200 },
+        { date: '2025-01-07', total_views: 198000, cumulative_signups: 15600 },
+        { date: '2025-01-08', total_views: 215000, cumulative_signups: 17300 },
+        { date: '2025-01-09', total_views: 228000, cumulative_signups: 18900 },
+        { date: '2025-01-10', total_views: 245000, cumulative_signups: 20500 }
       ]
 
       // Mock creators data
@@ -257,36 +257,10 @@ function DashboardContent() {
                 }}
               />
               <YAxis 
-                yAxisId="left"
-                orientation="left"
                 tickLine={false}
                 axisLine={false}
-                tick={{ fontSize: 12, fill: "#3b82f6" }}
+                tick={{ fontSize: 12, fill: "#666" }}
                 tickFormatter={(value) => value.toLocaleString()}
-              />
-              <YAxis 
-                yAxisId="right"
-                orientation="right"
-                tickLine={false}
-                axisLine={false}
-                tick={{ fontSize: 12, fill: "#10b981" }}
-                tickFormatter={(value) => value.toLocaleString()}
-                domain={['dataMin', 'dataMax']}
-                allowDecimals={false}
-                ticks={(() => {
-                  if (chartData.length === 0) return [];
-                  const maxSignups = Math.max(...chartData.map(d => d.cumulative_signups));
-                  const minSignups = Math.min(...chartData.map(d => d.cumulative_signups));
-                  const range = maxSignups - minSignups;
-                  const interval = Math.max(100, Math.ceil(range / 5 / 100) * 100);
-                  const ticks = [];
-                  for (let i = Math.floor(minSignups / interval) * interval; i <= maxSignups + interval; i += interval) {
-                    if (i >= minSignups - interval && i <= maxSignups + interval) {
-                      ticks.push(i);
-                    }
-                  }
-                  return ticks;
-                })()}
               />
               <ChartTooltip
                 content={
@@ -303,7 +277,6 @@ function DashboardContent() {
                 }
               />
               <Line
-                yAxisId="left"
                 dataKey="total_views"
                 type="monotone"
                 stroke="#3b82f6"
@@ -312,7 +285,6 @@ function DashboardContent() {
                 name="Views"
               />
               <Line
-                yAxisId="right"
                 dataKey="cumulative_signups"
                 type="monotone"
                 stroke="#10b981"
